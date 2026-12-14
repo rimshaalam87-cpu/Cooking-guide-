@@ -17,7 +17,12 @@ footer{text-align:center;background:#29251f;color:#f9ead5;padding:25px;font: .85
 <div id="count" class="hint" aria-live="polite"></div><div id="recipes" class="recipes"></div>
 </main><footer>© 2026 Cooking Guide · Made with love, one recipe at a time.</footer>
 <script>
-const recipes=[];
+const recipes=[{
+name:'Simple Chai Recipe',
+category:'Drinks',
+ingredients:'Quantity: 2 people\n2 cup milk + 1.5 cheppati\n1 tsp bhar kr cheeni',
+instructions:'Dhoodh garam hone k baad cheppati dalo 6:16, 6:19 me band kr do. Cheppati dal kr thoda khole to cheeni dal do.\n\nKholne lge to gas kaam kr do'
+}];
 function render(){const term=document.getElementById('search').value.trim().toLowerCase();const found=recipes.filter(r=>(r.name+' '+r.category+' '+r.ingredients+' '+r.instructions).toLowerCase().includes(term));document.getElementById('count').textContent=found.length+' recipe'+(found.length===1?'':'s')+' found';const area=document.getElementById('recipes');area.innerHTML='';if(!found.length){area.innerHTML='<div class="empty">No recipes have been added yet. Share a recipe with me in chat and I can add it to your website.</div>';return}found.forEach(r=>{const card=document.createElement('article');card.className='recipe';const tag=document.createElement('div');tag.className='category';tag.textContent=r.category||'Recipe';const title=document.createElement('h3');title.textContent=r.name;const ing=document.createElement('p');ing.textContent='Ingredients: '+(r.ingredients||'Not added');const ins=document.createElement('p');ins.textContent='Method: '+(r.instructions||'Not added');card.append(tag,title,ing,ins);area.append(card)})}
 document.getElementById('search').addEventListener('input',render);
 document.getElementById('clear').addEventListener('click',()=>{document.getElementById('search').value='';render()});
