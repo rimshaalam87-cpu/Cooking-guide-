@@ -47,6 +47,11 @@ name:'Bhindi ka bhujya',
 category:'Vegetables',
 ingredients:'Pyaaz 2\nHari mircha 4\n1 tsp tel\n1 tsp namak',
 instructions:'pyaaz aur mircha ko kaat kr tel garam hone k baad laal kr. Phir bhindi daal kr chalayge aur thoda lar khtm krege. Aur namak daal de . Done . Chalaye rhe'
+},{
+name:'chana banana',
+category:'Vegetables',
+ingredients:'2 pyaaz\n2 tamatar.\n3 hara mircha bich k kaat k.\nNamak 1 tsp\n1 tsp haldi\n1 tsp kashmiri laal mirchi\nJeera 1 tsp.\nShimla powder 1 tsp.\n\nPani aadha glass.',
+instructions:'Sb mix kr k cooker me Mila k, chadha do. 5-7 min me cooker k siti utha k 2+3 baar kr k band dena hai.'
 }];
 function render(){const term=document.getElementById('search').value.trim().toLowerCase();const found=recipes.filter(r=>(r.name+' '+r.category+' '+r.ingredients+' '+r.instructions).toLowerCase().includes(term));document.getElementById('count').textContent=found.length+' recipe'+(found.length===1?'':'s')+' found';const area=document.getElementById('recipes');area.innerHTML='';if(!found.length){area.innerHTML='<div class="empty">No recipes have been added yet. Share a recipe with me in chat and I can add it to your website.</div>';return}found.forEach(r=>{const card=document.createElement('article');card.className='recipe';const tag=document.createElement('div');tag.className='category';tag.textContent=r.category||'Recipe';const title=document.createElement('h3');title.textContent=r.name;const ing=document.createElement('p');ing.textContent='Ingredients: '+(r.ingredients||'Not added');const ins=document.createElement('p');ins.textContent='Method: '+(r.instructions||'Not added');card.append(tag,title,ing,ins);area.append(card)})}
 document.getElementById('search').addEventListener('input',render);
