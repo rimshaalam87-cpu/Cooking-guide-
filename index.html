@@ -57,6 +57,11 @@ name:'Kaddu ka bhijya',
 category:'Vegetables',
 ingredients:'2-3 pyaaz\n4 tamatar\n4 mircha',
 instructions:'Pyaaz aur mircha daal kar laal kr lo phir kaddu daal do jab kaddu thoda sa gal jaye tab tamatar dalo namak then done .'
+},{
+name:'Nenwa daal sbzi',
+category:'Vegetables',
+ingredients:'Mircha : 5, 6\nMixed dall: 1 glass + thoda sa aur aadha glass se kam\nDo pyaaz\n4 tamatar\n3 tsp namak',
+instructions:'Pehle cooker me pyaaza mircha laal kr lene, us k baad sb daal de aur with jug se aadha glass Pani daal k band kr de.'
 }];
 function render(){const term=document.getElementById('search').value.trim().toLowerCase();const found=recipes.filter(r=>(r.name+' '+r.category+' '+r.ingredients+' '+r.instructions).toLowerCase().includes(term));document.getElementById('count').textContent=found.length+' recipe'+(found.length===1?'':'s')+' found';const area=document.getElementById('recipes');area.innerHTML='';if(!found.length){area.innerHTML='<div class="empty">No recipes have been added yet. Share a recipe with me in chat and I can add it to your website.</div>';return}found.forEach(r=>{const card=document.createElement('article');card.className='recipe';const tag=document.createElement('div');tag.className='category';tag.textContent=r.category||'Recipe';const title=document.createElement('h3');title.textContent=r.name;const ing=document.createElement('p');ing.textContent='Ingredients: '+(r.ingredients||'Not added');const ins=document.createElement('p');ins.textContent='Method: '+(r.instructions||'Not added');card.append(tag,title,ing,ins);area.append(card)})}
 document.getElementById('search').addEventListener('input',render);
