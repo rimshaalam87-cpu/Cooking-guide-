@@ -32,6 +32,11 @@ name:'phoolghoobi sbzi',
 category:'Vegetables',
 ingredients:'2 pyaz\n4 mircha raw\nTel 2 tsp se thoda zyeda\nPochforan thoda sa\nHalf tsp haldi\nKashmiri mircha half\n4-5 tamater\n2 tsp namak',
 instructions:'Pyaaz ko agr pura red kr dege to pehle hi to sbzi pakte pakte jal jayge to pura ekdm red nahii Krna hai.\n\nTel ko garam hone k baad pachporan daal kr phut jaye thoda to pyazaa aur mircha daal kr bhuj de. Phir sbzi ko daal do.\n\nHaldi dalo- Kashmiri mircha poweder- aur namak daal kr chalo lo aur dhak do aur thode thode der me chalao.\n\nPhir thoda der k baad tamatar dalo aur jb sbzi aur tamatar gal jaye tb flame ko ab high kr do aur high flame me bhuj du. That\'s it.\n\nHigh flame me jb bhunege tb us waqt dobara namaka check kr lege aur kam rhega to usi waqt dobara namaka saal dege.'
+},{
+name:'Laal chai recipe',
+category:'Drinks',
+ingredients:'Hot water\n1tsp suger\n1 long\nthoda white salt\nadrak',
+instructions:''
 }];
 function render(){const term=document.getElementById('search').value.trim().toLowerCase();const found=recipes.filter(r=>(r.name+' '+r.category+' '+r.ingredients+' '+r.instructions).toLowerCase().includes(term));document.getElementById('count').textContent=found.length+' recipe'+(found.length===1?'':'s')+' found';const area=document.getElementById('recipes');area.innerHTML='';if(!found.length){area.innerHTML='<div class="empty">No recipes have been added yet. Share a recipe with me in chat and I can add it to your website.</div>';return}found.forEach(r=>{const card=document.createElement('article');card.className='recipe';const tag=document.createElement('div');tag.className='category';tag.textContent=r.category||'Recipe';const title=document.createElement('h3');title.textContent=r.name;const ing=document.createElement('p');ing.textContent='Ingredients: '+(r.ingredients||'Not added');const ins=document.createElement('p');ins.textContent='Method: '+(r.instructions||'Not added');card.append(tag,title,ing,ins);area.append(card)})}
 document.getElementById('search').addEventListener('input',render);
